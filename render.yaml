@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: xishu-topic-radar
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: XISHU_DB_PATH
+        value: /data/xishu.db
+      - key: XISHU_SECURE_COOKIES
+        value: "1"
+      - key: XISHU_EDITOR_PASSWORD
+        sync: false
+      - key: XISHU_ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: xishu-data
+      mountPath: /data
+      sizeGB: 1
+
